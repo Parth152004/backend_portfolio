@@ -40,4 +40,27 @@ const getdairy = async (req, res) => {
     }
 }
 
-module.exports = { adddairy, getdairy };
+const deleteDairy = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const deletedDairy = await Dairy.findByIdAndDelete(id); 
+        if (!deletedDairy) {
+            return res.status(404).json({
+                success: false,
+                message: "Dairy entry not found"
+            });
+        }
+        res.status(200).json({
+            success: true,
+            message: "Dairy entry deleted successfully"
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to delete dairy entry",
+            error: error.message
+        });
+    }
+};
+
+module.exports = { adddairy, getdairy, deleteDairy};
